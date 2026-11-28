@@ -1,22 +1,25 @@
-# Movie Recommender System
+# Credit Card Fraud Detection
 
-Hybrid movie recommender (content-based + collaborative filtering) built on MovieLens ml-latest-small.
+Machine learning models to detect fraudulent credit card transactions on the ULB/Kaggle Credit Card Fraud dataset (284,807 transactions, 0.173% fraud).
 
-## Methods
-- Content-based: TF-IDF on genres and user tags, cosine similarity
-- Collaborative: SVD matrix factorization (best k = 10)
-- Hybrid: 0.7 x collaborative + 0.3 x content score
+## Approach
+- Stratified 80/20 train/test split, Time and Amount scaled
+- Class imbalance handled with class weights
+- Metrics: precision, recall, F1, PR-AUC (accuracy is misleading: always predicting "not fraud" gives 99.83%)
 
 ## Results
-| Model | RMSE |
+| Model | PR-AUC |
 |---|---|
-| Movie-average baseline | 0.9827 |
-| SVD k=10 | 0.9207 |
+| Random Forest | 0.856 |
+| Gradient Boosting | 0.745 |
+| Logistic Regression | 0.716 |
+
+Random Forest at threshold 0.4: precision 0.929, recall 0.806, F1 0.863 (79 of 98 frauds caught, 6 false alarms).
 
 ## Run it
-pip install pandas numpy scipy scikit-learn matplotlib jupyter gradio
+pip install pandas numpy scikit-learn matplotlib jupyter gradio
 
-Download ml-latest-small from grouplens.org and place the CSVs in a `data` folder, then open recommender.ipynb.
+Download creditcard.csv from Kaggle (mlg-ulb/creditcardfraud) into a `data` folder, then run fraud.ipynb.
 
 ## Limitations
-Only movies in MovieLens (up to about 2018). Cold-start for brand-new users is handled only by content-based scores.
+Features V1-V28 are anonymised (PCA), so predictions are hard to explain. Only two days of transactions; results may not generalise.
